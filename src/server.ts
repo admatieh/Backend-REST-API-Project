@@ -1,0 +1,18 @@
+import app from './app';
+import connectDB from './config/db';
+import dotenv from 'dotenv';
+import http from 'http';
+
+dotenv.config();
+
+const PORT = process.env.PORT || 3000;
+
+const startServer = async () => {
+    await connectDB();
+    const server = http.createServer(app);
+    server.listen(PORT, () => {
+        console.log(`Server running on port ${PORT}`);
+    });
+};
+
+startServer();
